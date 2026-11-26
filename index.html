@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Doors</title>
+<meta name="description" content="Answer 4 questions and see which grants, fellowships and hackathons are open to you, sorted by deadline.">
+<meta property="og:title" content="Doors: every door open to you">
+<meta property="og:description" content="Answer 4 questions and see which grants, fellowships and hackathons are open to you, sorted by deadline.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ebeirne.github.io/doors/">
+<meta property="og:image" content="https://ebeirne.github.io/doors/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Doors: every door open to you">
+<meta name="twitter:description" content="Answer 4 questions and see which grants, fellowships and hackathons are open to you, sorted by deadline.">
+<meta name="twitter:image" content="https://ebeirne.github.io/doors/card.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#ffffff;--fg:#000000;--dim:#5e5e5e;--faint:#e9e9e9;--inv-bg:#000000;--inv-fg:#ffffff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000000;--fg:#ffffff;--dim:#a6a6a6;--faint:#1c1c1c;--inv-bg:#ffffff;--inv-fg:#000000;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000000;--fg:#ffffff;--dim:#a6a6a6;--faint:#1c1c1c;--inv-bg:#ffffff;--inv-fg:#000000;color-scheme:dark}
+*{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font:400 clamp(18px,1.5vw,21px)/1.42 "Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.011em;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));-webkit-font-smoothing:antialiased}
+::selection{background:var(--fg);color:var(--bg)}
+.wrap{max-width:1280px;margin:0 auto}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
+h1,h2,h3,h4{font-weight:600;margin:0;text-wrap:balance}
+h1{font-size:clamp(54px,12.5vw,188px);line-height:.86;letter-spacing:-.058em}
+h2{font-size:clamp(40px,7.4vw,112px);line-height:.9;letter-spacing:-.05em}
+h3{font-size:clamp(28px,3.8vw,52px);line-height:.98;letter-spacing:-.035em}
+h4{font-size:clamp(21px,2vw,26px);line-height:1.1;letter-spacing:-.02em}
+p{margin:0;max-width:38ch}
+.lede{font-size:clamp(23px,2.7vw,36px);line-height:1.14;letter-spacing:-.025em;max-width:26ch}
+.dim{color:var(--dim)}
+.small{font-size:15px;line-height:1.4;letter-spacing:0}
+.stack{display:grid;gap:clamp(20px,3vw,36px)}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(28px,5vw,72px)}
+.grid2>*,.stack>*{min-width:0}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:18px calc(18px + 0px);font-weight:500}
+header.top .name{font-size:19px;letter-spacing:-.02em;text-decoration:none}
+.hero{padding-block:clamp(48px,11vw,170px) clamp(40px,8vw,120px);display:grid;gap:clamp(24px,4vw,48px)}
+section.band{border-top:1px solid var(--fg);padding-block:clamp(56px,10vw,150px);display:grid;gap:clamp(24px,4vw,48px)}
+footer.end{border-top:1px solid var(--fg);padding-block:28px 48px;display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;font-size:15px}
+hr{border:0;border-top:1px solid var(--fg);margin:0}
+/* reveal */
+[data-reveal]{transition:transform .9s cubic-bezier(.2,.7,.1,1)}
+[data-reveal].armed{transform:translateY(36px)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:56px;padding:0 26px;border:1.5px solid var(--fg);background:transparent;color:var(--fg);
+  font-family:inherit;font-weight:500;font-size:clamp(18px,1.6vw,21px);line-height:1;letter-spacing:-.015em;text-decoration:none;cursor:pointer;border-radius:0;transition:background .14s,color .14s}
+.btn:hover,.btn:focus-visible,.btn.solid{background:var(--fg);color:var(--bg)}
+.btn.solid:hover{background:transparent;color:var(--fg)}
+.btn:active{transform:translateY(1px)}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+/* big choice rows */
+.opts{display:grid;border-top:1px solid var(--fg)}
+.opts>button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px solid var(--fg);
+  padding:clamp(14px,2vw,22px) 0;font-weight:600;font-size:clamp(26px,3.6vw,48px);line-height:1;letter-spacing:-.035em;transition:background .14s,color .14s,padding .2s}
+.opts>button::after{content:attr(data-k);font-size:15px;font-weight:500;letter-spacing:0;opacity:.55}
+.opts>button:hover,.opts>button:focus-visible{background:var(--fg);color:var(--bg);padding-left:14px;padding-right:14px;outline:none}
+.opts>button[aria-pressed="true"]{background:var(--fg);color:var(--bg);padding-left:14px;padding-right:14px}
+.opts.small>button{font-size:clamp(20px,2.2vw,28px)}
+/* fields */
+.field{display:grid;gap:8px}
+.field>span{font-size:16px;font-weight:500;color:var(--dim)}
+.field input,.field select,.field textarea{width:100%;min-width:0;border:0;border-bottom:2px solid var(--fg);border-radius:0;background:transparent;color:var(--fg);padding:6px 0 10px;
+  font-family:inherit;font-weight:600;font-size:clamp(28px,3.6vw,48px);line-height:1.05;letter-spacing:-.035em;outline:none;-webkit-appearance:none;appearance:none}
+.field textarea{font-size:clamp(22px,2.4vw,30px);line-height:1.2;resize:vertical;min-height:3.6em}
+.field input::placeholder,.field textarea::placeholder{color:var(--dim);opacity:.6}
+.field input:focus,.field select:focus,.field textarea:focus{border-bottom-width:5px;padding-bottom:7px}
+input[type=range]{width:100%;accent-color:var(--fg)}
+input[type=checkbox]{accent-color:var(--fg);width:22px;height:22px}
+/* numbers */
+.num{font-weight:600;font-size:clamp(84px,19vw,280px);line-height:.82;letter-spacing:-.065em;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.num.mid{font-size:clamp(56px,10vw,150px)}
+/* rows that invert */
+ul.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--fg)}
+ul.rows>li{border-bottom:1px solid var(--fg);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:18px 0;transition:background .14s,color .14s,padding .2s}
+ul.rows>li:hover{background:var(--fg);color:var(--bg);padding-left:14px;padding-right:14px}
+ul.rows>li:hover .dim{color:inherit;opacity:.7}
+ul.rows>li>a{grid-column:1/-1}
+/* box that inverts */
+.inv{background:var(--fg);color:var(--bg)}
+.inv .dim{color:inherit;opacity:.7}
+.inv .btn{border-color:var(--bg);color:var(--bg)}
+.inv .btn:hover{background:var(--bg);color:var(--fg)}
+.boxed{border:1.5px solid var(--fg);padding:clamp(20px,3vw,36px)}
+/* theme toggle */
+.theme{all:unset;cursor:pointer;font-weight:500;font-size:16px;border-bottom:1px solid currentColor;line-height:1.3}
+@media (prefers-reduced-motion:reduce){[data-reveal],[data-reveal].armed{transform:none;transition:none}}
+@media (max-width:600px){header.top{padding-block:14px}.btn{width:100%}}
+
+
+.hero{padding-block:clamp(28px,5vw,72px) clamp(40px,7vw,100px)}
+.hero h1{font-size:clamp(50px,7.6vw,118px)}
+.split{align-items:start}
+.q{font-size:clamp(34px,4.6vw,68px)}
+.stepn{font-weight:500;color:var(--dim)}
+.step{display:grid;gap:clamp(14px,2vw,22px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{all:unset;box-sizing:border-box;cursor:pointer;border:1.5px solid var(--fg);padding:8px 14px;font-weight:500;font-size:16px;line-height:1.2}
+.chip.set{background:var(--fg);color:var(--bg)}
+.chip:hover,.chip:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.countline{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 22px}
+.countline .lede{max-width:16ch;padding-bottom:.4em}
+.doors{display:flex;flex-wrap:wrap;gap:7px}
+.door{width:clamp(22px,2.4vw,34px);aspect-ratio:3/5;border:1.5px solid var(--fg);background:var(--fg);position:relative;transition:background .35s,opacity .35s,transform .35s}
+.door::after{content:"";position:absolute;right:18%;top:52%;width:3px;height:3px;border-radius:50%;background:var(--bg)}
+.door.shut{background:transparent;opacity:.22;transform:scaleX(.82)}
+.door.shut::after{background:var(--fg)}
+#cardimg{width:100%;max-width:960px;height:auto;display:block;border:1.5px solid var(--fg)}
+.dl{font-weight:600;font-size:clamp(22px,2.4vw,32px);letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
+ul.rows>li{grid-template-columns:minmax(4.5em,auto) minmax(0,1fr) auto}
+.dn{font-weight:600;font-size:clamp(20px,2vw,26px);letter-spacing:-.02em;line-height:1.1}
+.dg{margin-top:4px}
+.open{font-weight:500;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.door{transition:none}}
+@media (max-width:560px){ul.rows>li{grid-template-columns:minmax(0,1fr) auto}ul.rows>li .dl{grid-column:1/-1}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header class="top"><span class="name">Doors</span><button class="theme">Dark</button></header>
+<section class="hero">
+  <h1>Every door open to you.</h1>
+  <div class="grid2 split">
+    <div class="stack" id="asker">
+      <div class="chips" aria-label="Your answers"><button class="chip" data-go="0" id="chip-age">Age</button><button class="chip" data-go="1" id="chip-stu">Student</button><button class="chip" data-go="2" id="chip-where">Where</button><button class="chip" data-go="3" id="chip-has">Building</button></div>
+      <div class="step" data-step="0" ><p class="stepn">1 of 4</p><h2 class="q">How old are you?</h2><div class="opts" data-pick="age"><button data-v="u18" id="q-age-u18">Under 18</button><button data-v="18" id="q-age-18">18 to 24</button><button data-v="25" id="q-age-25">25 to 29</button><button data-v="30" id="q-age-30">30 or older</button></div></div><div class="step" data-step="1" hidden><p class="stepn">2 of 4</p><h2 class="q">Are you a student?</h2><div class="opts" data-pick="stu"><button data-v="hs" id="q-stu-hs">High school</button><button data-v="college" id="q-stu-college">College or grad school</button><button data-v="none" id="q-stu-none">Not a student</button></div></div><div class="step" data-step="2" hidden><p class="stepn">3 of 4</p><h2 class="q">Where do you live?</h2><div class="opts" data-pick="where"><button data-v="nyc" id="q-where-nyc">New York City</button><button data-v="nys" id="q-where-nys">Rest of New York State</button><button data-v="us" id="q-where-us">Rest of the US</button><button data-v="world" id="q-where-world">Outside the US</button></div></div><div class="step" data-step="3" hidden><p class="stepn">4 of 4</p><h2 class="q">What are you building?</h2><div class="opts" data-pick="has"><button data-v="idea" id="q-has-idea">Just an idea</button><button data-v="product" id="q-has-product">An app or site people use</button><button data-v="company" id="q-has-company">A registered company</button><button data-v="oss" id="q-has-oss">An open-source project</button><button data-v="community" id="q-has-community">A community project</button></div></div>
+      <div class="step" data-step="4" hidden><h2 class="q">Done. Your card is below.</h2><div class="row"><a class="btn solid" href="#card">See my card</a><button class="btn" id="restart">Start over</button></div></div>
+    </div>
+    <div class="stack">
+      <div class="countline"><div class="num" id="count">49</div><p class="lede" id="countsay">doors open right now. Answer 4 questions and watch yours.</p></div>
+      <div class="doors" id="doors" aria-hidden="true"></div>
+      <p class="small dim" id="legend">Each door is a grant, fellowship, hackathon, investor or credit program. Filled doors are open to you.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="card">
+  <h2>Your card</h2>
+  <img id="cardimg" alt="Your Doors card" width="1200" height="675">
+  <div class="row"><button class="btn solid" id="copy">Copy post text</button><span class="small dim" id="copied" hidden>Copied. Attach the card image and post it.</span></div>
+  <p class="small dim">Save the image (long-press on a phone, right-click on a computer) and post it with the text.</p>
+</section>
+
+<section class="band" data-reveal>
+  <h2>Your doors, by deadline</h2>
+  <ul class="rows" id="list"></ul>
+</section>
+
+<section class="band" data-reveal>
+  <h2>How this works</h2>
+  <p class="lede">Every door here was checked on its own page. The rules are summarized as of Nov 26, 2026, so open the page and read the rules before you apply.</p>
+  <p class="lede">Nothing you pick leaves this page. No sign-up.</p>
+</section>
+<footer class="end"><span>Doors</span><span>Updated Nov 26, 2026. 49 doors.</span></footer>
+</div>
+
+<script>
+(function(){
+var R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+// reveal on scroll
+// content is readable at rest; only things below the first screen get armed to rise, and counters start from 0 only when seen
+if('IntersectionObserver' in window&&!R){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.toggle('armed',false);
+  if(e.target.matches('[data-count]'))count(e.target);io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  $$('[data-reveal]').forEach(function(el){if(el.getBoundingClientRect().top>innerHeight)el.classList.add('armed')});
+  $$('[data-reveal],[data-count]').forEach(function(el){io.observe(el)})}
+function fmt(n,d){return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function count(el){var to=parseFloat(el.dataset.count)||0,d=+(el.dataset.dec||0),pre=el.dataset.pre||'',suf=el.dataset.suf||'';
+  if(R){el.textContent=pre+fmt(to,d)+suf;return}var t0=performance.now(),dur=1100,from=parseFloat(el.dataset.from||0);
+  (function f(t){var p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=pre+fmt(from+(to-from)*e,d)+suf;if(p<1)requestAnimationFrame(f)})(t0)}
+window.house={count:function(el,to){el.dataset.from=(parseFloat((el.textContent||'').replace(/[^0-9.\-]/g,''))||0);el.dataset.count=to;count(el)}};
+// pick rows
+$$('.opts').forEach(function(g){var bs=$$('button',g);bs.forEach(function(b,k){if(!b.dataset.k&&bs.length<10)b.dataset.k=String(k+1);
+  b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'true':'false');
+  b.addEventListener('click',function(){bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    document.dispatchEvent(new CustomEvent('pick',{detail:{name:g.dataset.pick||'',value:b.dataset.v||b.textContent.trim(),el:b}}))})})});
+// number keys pick inside the focused or first visible group
+document.addEventListener('keydown',function(e){if(e.metaKey||e.ctrlKey||e.altKey)return;var t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'))return;
+  var n=parseInt(e.key,10);if(!n)return;var g=(t&&t.closest&&t.closest('.opts'))||$$('.opts').filter(function(x){var r=x.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0})[0];
+  if(!g)return;var b=$$('button',g)[n-1];if(b){b.click();b.focus()}});
+// theme toggle
+var root=document.documentElement;function cur(){return root.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
+function label(){$$('.theme').forEach(function(b){b.textContent=cur()==='dark'?'Light':'Dark'})}
+try{var sv=localStorage.getItem('house-theme');if(sv)root.dataset.theme=sv}catch(e){}
+label();$$('.theme').forEach(function(b){b.addEventListener('click',function(){root.dataset.theme=cur()==='dark'?'light':'dark';try{localStorage.setItem('house-theme',root.dataset.theme)}catch(e){}label()})});
+})();
+</script>
+<script>
+(function(){
+var DOORS=[{"id": "svbuildathon", "name": "Silicon Valley Buildathon", "kind": "contest", "url": "https://silicon-valley-buildathon.devpost.com/", "deadline": "2026-12-15", "opens": "", "cash": 500, "credits": 0, "equity": false, "age": [0, 99], "stu": "student", "where": "world", "needs": "any", "nocompany": true, "monthly": false, "gives": "$500 first place", "rule": "Students, online, solo OK, no companies."}, {"id": "arbiterhacks", "name": "Arbiter Hacks", "kind": "contest", "url": "https://arbiter-hacks-v1.devpost.com/", "deadline": "2026-12-20", "opens": "", "cash": 2100, "credits": 0, "equity": false, "age": [13, 99], "stu": "student", "where": "world", "needs": "any", "nocompany": false, "monthly": false, "gives": "$2,100 per first place, $7,800 in all", "rule": "Students 13+, online, public repo and a 2 to 3 minute video."}, {"id": "genhacks", "name": "GenHacks", "kind": "contest", "url": "https://genhacks-open.devpost.com/", "deadline": "2026-12-26", "opens": "", "cash": 750, "credits": 0, "equity": false, "age": [13, 99], "stu": "student", "where": "world", "needs": "any", "nocompany": false, "monthly": false, "gives": "CAD $1,050 in cash", "rule": "Students 13+, online, project started after Nov 1, 2026."}, {"id": "slayhacks", "name": "SLAY HACKS", "kind": "contest", "url": "https://slayy-hacks.devpost.com/", "deadline": "2026-12-07", "opens": "", "cash": 0, "credits": 0, "equity": false, "age": [18, 99], "stu": "student", "where": "world", "needs": "any", "nocompany": false, "monthly": false, "gives": "$4,500 to $5,000 in prizes", "rule": "Students 18+, online, the project must use AI."}, {"id": "deckthepixels", "name": "Deck the Pixels", "kind": "contest", "url": "https://deckthepixels.devpost.com/", "deadline": "2026-12-07", "opens": "", "cash": 8000, "credits": 0, "equity": false, "age": [18, 99], "stu": "any", "where": "us", "needs": "any", "nocompany": false, "monthly": false, "gives": "$25,000 in cash, $8,000 first place", "rule": "Adults in the US. Photoshop, no coding."}, {"id": "kiroween", "name": "Kiroween", "kind": "contest", "url": "https://kiroween.devpost.com/", "deadline": "2026-12-04", "opens": "", "cash": 0, "credits": 0, "equity": false, "age": [0, 99], "stu": "any", "where": "world", "needs": "any", "nocompany": false, "monthly": false, "gives": "$100,000 in prizes across categories", "rule": "A new project built with Kiro during the contest."}, {"id": "nfte", "name": "NFTE Impact League", "kind": "contest", "url": "https://innovation.nfte.com/impact-challenges/", "deadline": "2026-12-13", "opens": "", "cash": 1500, "credits": 0, "equity": false, "age": [13, 24], "stu": "any", "where": "world", "needs": "any", "nocompany": false, "monthly": false, "gives": "$1,500 first place per challenge", "rule": "Ages 13 to 24, solo OK."}, {"id": "cosmo", "name": "Cosmo Hacks", "kind": "contest", "url": "https://cosmohacks.devpost.com/", "deadline": "2027-01-18", "opens": "2026-12-19", "cash": 700, "credits": 0, "equity": false, "age": [0, 99], "stu": "any", "where": "world", "needs": "any", "nocompany": false, "monthly": false, "gives": "$700 cash plus credits", "rule": "Online, AI use disclosed."}, {"id": "openagenticweb", "name": "Open Agentic Web Challenge", "kind": "contest", "url": "https://cognizant-agenticweb.devpost.com/", "deadline": "2027-01-11", "opens": "", "cash": 0, "credits": 0, "equity": false, "age": [18, 99], "stu": "any", "where": "world", "needs": "any", "nocompany": false, "monthly": false, "gives": "$10,000 in prizes", "rule": "Adults, solo OK, public site and a 2 minute video."}, {"id": "machineage", "name": "MACHINE AGE", "kind": "contest", "url": "https://machineage.devpost.com/", "deadline": "2027-03-31", "opens": "2027-01-01", "cash": 5000, "credits": 0, "equity": false, "age": [0, 99], "stu": "any", "where": "world", "needs": "any", "nocompany": false, "monthly": false, "gives": "$5,000, $3,000 and $2,000", "rule": "Online, new work made during the contest."}, {"id": "hacknation", "name": "Hack-Nation 8", "kind": "contest", "url": "https://hack-nation.ai/start", "deadline": "2027-02-28", "opens": "", "cash": 0, "credits": 0, "equity": false, "age": [0, 99], "stu": "any", "where": "world", "needs": "any", "nocompany": false, "monthly": false, "gives": "$30,000+ in cash and credits", "rule": "Apply first. Online or at a hub, solo OK."}, {"id": "hrtechhack", "name": "HR Tech Hack at NYU", "kind": "contest", "url": "https://luma.com/hr-hack-nyc-2.0", "deadline": "2027-03-05", "opens": "", "cash": 0, "credits": 0, "equity": false, "age": [0, 99], "stu": "any", "where": "world", "needs": "any", "nocompany": false, "monthly": false, "gives": "Cash prizes, amounts not posted", "rule": "In person in New York, solo OK."}, {"id": "ewc", "name": "Entrepreneurship World Cup", "kind": "contest", "url": "https://www.entrepreneurshipworldcup.com/ewc-registration-window-extended/", "deadline": "2027-05-31", "opens": "", "cash": 30000, "credits": 0, "equity": false, "age": [0, 99], "stu": "any", "where": "world", "needs": "any", "nocompany": false, "monthly": false, "gives": "$30,000 top idea-stage prize (2026)", "rule": "Free, worldwide, an idea is enough."}, {"id": "imaginecup", "name": "Imagine Cup", "kind": "contest", "url": "https://imaginecup.microsoft.com/", "deadline": "2027-02-28", "opens": "", "cash": 250000, "credits": 0, "equity": false, "age": [0, 99], "stu": "student", "where": "world", "needs": "company", "nocompany": false, "monthly": false, "gives": "$250,000 champion prize", "rule": "Student startup founded on or after Nov 2, 2024, built on Azure."}, {"id": "bendaniel", "name": "BenDaniel Venture Challenge", "kind": "contest", "url": "https://www.brventurefund.com/bvc", "deadline": "2027-03-14", "opens": "2027-02-03", "cash": 25000, "credits": 0, "equity": false, "age": [0, 99], "stu": "any", "where": "ny", "needs": "company", "nocompany": false, "monthly": false, "gives": "Up to $25,000", "rule": "New York State companies. Final in Ithaca."}, {"id": "awesomenyc", "name": "Awesome Foundation NYC", "kind": "grant", "url": "https://www.awesomefoundation.org/en/chapters/nyc", "deadline": "", "opens": "", "cash": 1000, "credits": 0, "equity": false, "age": [0, 99], "stu": "any", "where": "nyc", "needs": "community", "nocompany": false, "monthly": true, "gives": "$1,000, every month", "rule": "A project that makes New York City more awesome. Not startup costs."}, {"id": "citizensnyc", "name": "CitizensNYC Community Leaders", "kind": "grant", "url": "https://www.citizensnyc.org/clg/", "deadline": "2027-02-01", "opens": "", "cash": 5000, "credits": 0, "equity": false, "age": [0, 99], "stu": "any", "where": "nyc", "needs": "community", "nocompany": false, "monthly": false, "gives": "Up to $5,000", "rule": "NYC residents, non-commercial, 2 or more volunteers."}, {"id": "pollination", "name": "Pollination Project", "kind": "grant", "url": "https://thepollinationproject.org/apply/", "deadline": "", "opens": "2027-01-01", "cash": 0, "credits": 0, "equity": false, "age": [0, 99], "stu": "any", "where": "world", "needs": "community", "nocompany": false, "monthly": false, "gives": "A seed grant", "rule": "Charitable, volunteer-led projects; first-time recipients."}, {"id": "futo", "name": "FUTO microgrant", "kind": "grant", "url": "https://futo.tech/grants/", "deadline": "", "opens": "", "cash": 5000, "credits": 0, "equity": false, "age": [0, 99], "stu": "any", "where": "world", "needs": "oss", "nocompany": false, "monthly": false, "gives": "$1,000 to $5,000", "rule": "Open-source projects. Send an email with links."}, {"id": "quixote", "name": "Quixote Grants", "kind": "grant", "url": "https://microgrants.pages.dev/", "deadline": "", "opens": "", "cash": 1000, "credits": 0, "equity": false, "age": [0, 99], "stu": "any", "where": "world", "needs": "any", "nocompany": false, "monthly": false, "gives": "$100 to $1,000", "rule": "Anyone starting independent work. A short email."}, {"id": "sologrants", "name": "Solo Grants", "kind": "grant", "url": "https://sologrants.com/", "deadline": "", "opens": "", "cash": 1000, "credits": 0, "equity": false, "age": [0, 99], "stu": "any", "where": "world", "needs": "any", "nocompany": false, "monthly": false, "gives": "$100 to $1,000", "rule": "A short budget form, decided in about 10 days."}, {"id": "inflection", "name": "Edge City Inflection", "kind": "grant", "url": "https://www.edgecity.live/", "deadline": "", "opens": "", "cash": 2000, "credits": 0, "equity": false, "age": [0, 24], "stu": "any", "where": "world", "needs": "any", "nocompany": false, "monthly": false, "gives": "$2,000 or a residency", "rule": "Builders under 25."}, {"id": "emergent", "name": "Emergent Ventures", "kind": "grant", "url": "https://www.mercatus.org/emergent-ventures", "deadline": "", "opens": "", "cash": 0, "credits": 0, "equity": false, "age": [13, 99], "stu": "any", "where": "world", "needs": "any", "nocompany": false, "monthly": false, "gives": "Grants and fellowships, amounts vary", "rule": "Anyone 13 or older. Write it yourself: they reject AI-written answers."}, {"id": "medici", "name": "1517 Medici grant", "kind": "grant", "url": "https://www.1517fund.com/medici", "deadline": "", "opens": "", "cash": 1000, "credits": 0, "equity": false, "age": [0, 99], "stu": "student", "where": "world", "needs": "any", "nocompany": false, "monthly": false, "gives": "At least $1,000", "rule": "Students. An email and a short screen video."}, {"id": "mozillafellow", "name": "Mozilla Fellowship", "kind": "grant", "url": "https://www.mozillafoundation.org/en/what-we-do/grantmaking/fellowship/2027-call-for-applications/", "deadline": "2026-12-17", "opens": "", "cash": 125000, "credits": 0, "equity": false, "age": [0, 99], "stu": "any", "where": "world", "needs": "any", "nocompany": false, "monthly": false, "gives": "$125,000 over 12 months", "rule": "Letter of intent first. 10 fellows worldwide."}, {"id": "nsf", "name": "NSF Seed Fund pitch", "kind": "grant", "url": "https://seedfund.nsf.gov/", "deadline": "", "opens": "", "cash": 305000, "credits": 0, "equity": false, "age": [0, 99], "stu": "any", "where": "us", "needs": "company", "nocompany": false, "monthly": false, "gives": "Up to $305,000, then up to $2M", "rule": "US small business with real R&D. A short pitch first."}, {"id": "verizon", "name": "Verizon Digital Ready", "kind": "grant", "url": "https://www.lisc.org/our-initiatives/small-business/our-work/verizon-small-business-digital-ready/grant-program/", "deadline": "2026-12-31", "opens": "", "cash": 10000, "credits": 0, "equity": false, "age": [0, 99], "stu": "any", "where": "us", "needs": "company", "nocompany": false, "monthly": false, "gives": "$10,000 grants", "rule": "US small business. Two free courses first."}, {"id": "blueridgeff", "name": "Blue Ridge Labs Fellowship", "kind": "grant", "url": "https://robinhood.org/our-work/blue-ridge-labs/founder-fellowship/", "deadline": "", "opens": "", "cash": 20000, "credits": 0, "equity": false, "age": [0, 99], "stu": "any", "where": "nyc", "needs": "any", "nocompany": false, "monthly": false, "gives": "$20,000 stipend", "rule": "Interest form now. Part two is in Brooklyn."}, {"id": "ghsosf", "name": "GitHub Secure Open Source Fund", "kind": "grant", "url": "https://github.com/open-source/github-secure-open-source-fund", "deadline": "", "opens": "", "cash": 10000, "credits": 0, "equity": false, "age": [0, 99], "stu": "any", "where": "world", "needs": "oss", "nocompany": false, "monthly": false, "gives": "$10,000 per project", "rule": "Open-source projects with real users."}, {"id": "gcvf", "name": "GC Venture Fellowship", "kind": "grant", "url": "https://www.generalcatalyst.com/stories/creating-companies-on-campus", "deadline": "", "opens": "", "cash": 0, "credits": 0, "equity": false, "age": [0, 99], "stu": "college", "where": "us", "needs": "any", "nocompany": false, "monthly": false, "gives": "Starter grants, amounts not posted", "rule": "Student founders in the US."}, {"id": "ffbootcamp", "name": "Future Founders Bootcamp", "kind": "program", "url": "https://www.futurefounders.com/startup-bootcamp/", "deadline": "2027-01-10", "opens": "", "cash": 0, "credits": 0, "equity": false, "age": [18, 30], "stu": "any", "where": "us", "needs": "any", "nocompany": false, "monthly": false, "gives": "A free 3-month online program", "rule": "Ages 18 to 30 with a side project."}, {"id": "greylock", "name": "Greylock Edge", "kind": "program", "url": "https://greylock.com/edge/", "deadline": "", "opens": "", "cash": 0, "credits": 0, "equity": false, "age": [0, 99], "stu": "any", "where": "world", "needs": "any", "nocompany": false, "monthly": false, "gives": "3 months; money optional", "rule": "You choose a priced seed, a SAFE, or no money."}, {"id": "vercel", "name": "Vercel X", "kind": "program", "url": "https://vercel.com/blog/vercel-x", "deadline": "2026-11-29", "opens": "", "cash": 0, "credits": 0, "equity": false, "age": [0, 99], "stu": "any", "where": "world", "needs": "any", "nocompany": false, "monthly": false, "gives": "Credits and a demo day", "rule": "Six weeks in person in San Francisco from Jan 19."}, {"id": "zfellows", "name": "Z Fellows", "kind": "invest", "url": "https://www.zfellows.com", "deadline": "", "opens": "", "cash": 0, "credits": 0, "equity": true, "age": [18, 99], "stu": "any", "where": "world", "needs": "any", "nocompany": false, "monthly": false, "gives": "$10,000 if you want it, plus a week-long cohort", "rule": "Short form. Keep your school or job."}, {"id": "drf", "name": "Dorm Room Fund", "kind": "invest", "url": "https://www.dormroomfund.com/how", "deadline": "", "opens": "", "cash": 0, "credits": 0, "equity": true, "age": [18, 99], "stu": "college", "where": "us", "needs": "any", "nocompany": false, "monthly": false, "gives": "$90,000 to $500,000", "rule": "Current college students."}, {"id": "village", "name": "Village Global Velocity", "kind": "invest", "url": "https://www.villageglobal.com/velocity", "deadline": "", "opens": "", "cash": 0, "credits": 0, "equity": true, "age": [18, 99], "stu": "any", "where": "world", "needs": "any", "nocompany": false, "monthly": false, "gives": "Up to $1,000,000", "rule": "Remote; an idea is enough."}, {"id": "founderorg", "name": "Founder.org Fellowship", "kind": "invest", "url": "https://www.founder.org/", "deadline": "", "opens": "", "cash": 0, "credits": 0, "equity": true, "age": [18, 30], "stu": "any", "where": "world", "needs": "any", "nocompany": false, "monthly": false, "gives": "$100,000 SAFE", "rule": "Founders 30 or under."}, {"id": "menlo", "name": "Menlo Inception Fund", "kind": "invest", "url": "https://menlovc.com/menlo-labs", "deadline": "", "opens": "", "cash": 0, "credits": 0, "equity": true, "age": [18, 99], "stu": "any", "where": "world", "needs": "any", "nocompany": false, "monthly": false, "gives": "About $100,000 SAFE", "rule": "Solo and pre-product founders welcome."}, {"id": "hustle", "name": "Hustle Fund", "kind": "invest", "url": "https://www.hustlefund.vc/faq", "deadline": "", "opens": "", "cash": 0, "credits": 0, "equity": true, "age": [18, 99], "stu": "any", "where": "world", "needs": "product", "nocompany": false, "monthly": false, "gives": "$150,000 first check", "rule": "Full-time founders with a working product."}, {"id": "forum", "name": "Forum Ventures", "kind": "invest", "url": "https://www.forumvc.com/accelerator", "deadline": "", "opens": "", "cash": 0, "credits": 0, "equity": true, "age": [18, 99], "stu": "any", "where": "world", "needs": "product", "nocompany": false, "monthly": false, "gives": "$100,000 for 7.5%", "rule": "Software companies with a working pilot."}, {"id": "pear", "name": "PearX", "kind": "invest", "url": "https://pear.vc/pearx/", "deadline": "", "opens": "", "cash": 0, "credits": 0, "equity": true, "age": [18, 99], "stu": "any", "where": "world", "needs": "any", "nocompany": false, "monthly": false, "gives": "$500,000 to $2,000,000", "rule": "12 weeks in the Bay Area."}, {"id": "antler", "name": "Antler", "kind": "invest", "url": "https://www.antler.co/us", "deadline": "", "opens": "", "cash": 0, "credits": 0, "equity": true, "age": [18, 99], "stu": "any", "where": "world", "needs": "any", "nocompany": false, "monthly": false, "gives": "$500,000 to $1,000,000", "rule": "Monthly intakes; full-time."}, {"id": "solofounders", "name": "Solo Founders Program", "kind": "invest", "url": "https://solofounders.com/program", "deadline": "", "opens": "", "cash": 0, "credits": 0, "equity": true, "age": [18, 99], "stu": "any", "where": "world", "needs": "any", "nocompany": false, "monthly": false, "gives": "$100,000 SAFE", "rule": "Solo founders, 3 months in San Francisco."}, {"id": "cloudflare", "name": "Cloudflare for Startups", "kind": "credits", "url": "https://www.cloudflare.com/forstartups/", "deadline": "", "opens": "", "cash": 0, "credits": 10000, "equity": false, "age": [0, 99], "stu": "any", "where": "world", "needs": "product", "nocompany": false, "monthly": false, "gives": "$10,000 in credits", "rule": "A live site and an email on your own domain."}, {"id": "ghpack", "name": "GitHub Student Pack", "kind": "credits", "url": "https://education.github.com/pack", "deadline": "", "opens": "", "cash": 0, "credits": 0, "equity": false, "age": [0, 99], "stu": "student", "where": "world", "needs": "any", "nocompany": false, "monthly": false, "gives": "Free tools and a free domain", "rule": "Verified students."}, {"id": "microsoft", "name": "Microsoft for Startups", "kind": "credits", "url": "https://www.microsoft.com/en-us/startups", "deadline": "", "opens": "", "cash": 0, "credits": 5000, "equity": false, "age": [0, 99], "stu": "any", "where": "world", "needs": "any", "nocompany": false, "monthly": false, "gives": "Cloud credits, up to $5,000 to start", "rule": "A short sign-up."}, {"id": "gcpstart", "name": "Google Cloud credits", "kind": "credits", "url": "https://cloud.google.com/startup/pre-funded", "deadline": "", "opens": "", "cash": 0, "credits": 2000, "equity": false, "age": [0, 99], "stu": "any", "where": "world", "needs": "company", "nocompany": false, "monthly": false, "gives": "$2,000 in credits", "rule": "A working product, a business email, plans to raise."}, {"id": "vonage", "name": "Vonage startup credits", "kind": "credits", "url": "https://developer.vonage.com/en/startups", "deadline": "", "opens": "", "cash": 0, "credits": 75000, "equity": false, "age": [0, 99], "stu": "any", "where": "world", "needs": "company", "nocompany": false, "monthly": false, "gives": "Up to $75,000 in API credits", "rule": "Companies founded in the last 5 years."}, {"id": "codexoss", "name": "Codex for Open Source", "kind": "credits", "url": "https://developers.openai.com/codex/community/codex-for-oss", "deadline": "", "opens": "", "cash": 0, "credits": 0, "equity": false, "age": [0, 99], "stu": "any", "where": "world", "needs": "oss", "nocompany": false, "monthly": false, "gives": "6 months of ChatGPT Pro with Codex", "rule": "Open-source maintainers."}];
+var A={age:null,stu:null,where:null,has:null},KEYS=['age','stu','where','has'];
+var LBL={age:{u18:'Under 18','18':'18 to 24','25':'25 to 29','30':'30+'},stu:{hs:'High school',college:'College',none:'Not a student'},
+  where:{nyc:'NYC',nys:'New York State',us:'US',world:'Outside the US'},has:{idea:'Idea',product:'App or site',company:'Company',oss:'Open source',community:'Community'}};
+var AGE={u18:[13,17],'18':[18,24],'25':[25,29],'30':[30,99]};
+function $(i){return document.getElementById(i)}
+var today=new Date();today.setHours(0,0,0,0);
+function day(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+function due(d){if(d.monthly)return new Date(today.getFullYear(),today.getMonth()+1,0);return d.deadline?day(d.deadline):null}
+var LIVE=DOORS.filter(function(d){var x=due(d);return !x||x>=today});
+function ok(d){
+  if(A.age){var r=AGE[A.age];if(r[1]<d.age[0]||r[0]>d.age[1])return false}
+  if(A.stu){if(d.stu==='student'&&A.stu==='none')return false;if(d.stu==='college'&&A.stu!=='college')return false}
+  if(A.where){var w=A.where;if(d.where==='us'&&w==='world')return false;if(d.where==='ny'&&!(w==='nyc'||w==='nys'))return false;if(d.where==='nyc'&&w!=='nyc')return false}
+  if(A.has){var h=A.has,n=d.needs;if(n==='product'&&!(h==='product'||h==='company'||h==='oss'))return false;if(n==='company'&&h!=='company')return false;
+    if(n==='oss'&&h!=='oss')return false;if(n==='community'&&h!=='community')return false;if(d.nocompany&&h==='company')return false}
+  return true}
+function money(n){return '$'+n.toLocaleString('en-US')}
+function short(dt){return dt.toLocaleDateString('en-US',{month:'short',day:'numeric'})}
+function left(d){var x=due(d);if(d.opens&&day(d.opens)>today)return 'Opens '+short(day(d.opens));if(!x)return 'Rolling';var n=Math.round((x-today)/864e5);return n===0?'Today':n===1?'1 day':n+' days'}
+function sortKey(d){var x=due(d);if(d.opens&&day(d.opens)>today)return 2e13+day(d.opens).getTime();return x?x.getTime():3e13}
+var grid=$('doors');LIVE.forEach(function(d){var e=document.createElement('div');e.className='door';e.title=d.name;e.id='door-'+d.id;grid.appendChild(e)});
+function done(){return KEYS.every(function(k){return A[k]})}
+function stats(open){var cash=0,cred=0,inv=0,next=null;open.forEach(function(d){if(!d.equity)cash+=d.cash;cred+=d.credits;if(d.equity)inv++;
+  var x=due(d);if(x&&!(d.opens&&day(d.opens)>today)&&(!next||x<due(next)))next=d});return {n:open.length,cash:cash,cred:cred,inv:inv,next:next}}
+function render(){
+  var open=LIVE.filter(ok),s=stats(open);
+  LIVE.forEach(function(d){$('door-'+d.id).classList.toggle('shut',open.indexOf(d)<0)});
+  $('count').textContent=s.n;
+  var answered=KEYS.filter(function(k){return A[k]}).length;
+  $('countsay').textContent=answered===0?'doors open right now. Answer 4 questions and watch yours.':answered<4?'doors still open to you.':'doors open to you.';
+  KEYS.forEach(function(k){var c=$('chip-'+k);c.classList.toggle('set',!!A[k]);c.textContent=A[k]?LBL[k][A[k]]:{age:'Age',stu:'Student',where:'Where',has:'Building'}[k]});
+  var L=$('list');L.innerHTML='';open.slice().sort(function(a,b){return sortKey(a)-sortKey(b)}).forEach(function(d){
+    var li=document.createElement('li');
+    var a=document.createElement('span');a.className='dl';a.textContent=left(d);
+    var m=document.createElement('span');var t=document.createElement('div');t.className='dn';t.textContent=d.name;
+    var g=document.createElement('div');g.className='dg';g.textContent=d.gives+(d.equity?' (takes equity)':'')+'. '+d.rule;m.appendChild(t);m.appendChild(g);
+    var o=document.createElement('a');o.className='open';o.href=d.url;o.target='_blank';o.rel='noopener';o.textContent='Open';
+    li.appendChild(a);li.appendChild(m);li.appendChild(o);L.appendChild(li)});
+  drawCard(s,answered===4)}
+function drawCard(s,mine){
+  var c=document.createElement('canvas');c.width=1200;c.height=675;var x=c.getContext('2d');
+  var F='"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif';
+  x.fillStyle='#000';x.fillRect(0,0,1200,675);x.fillStyle='#fff';x.textBaseline='alphabetic';
+  x.font='500 40px '+F;x.fillText(mine?'Doors open to me right now':'Doors open right now',64,96);
+  x.font='600 330px '+F;try{x.letterSpacing='-18px'}catch(e){}x.fillText(String(s.n),48,410);try{x.letterSpacing='0px'}catch(e){}
+  x.font='600 46px '+F;x.fillText('Up to '+money(s.cash)+' with no equity',64,492);
+  x.font='500 34px '+F;x.fillStyle='#a6a6a6';
+  var nx=s.next?('Next closes '+short(due(s.next))+': '+s.next.name):'';x.fillText(nx.length>58?nx.slice(0,57)+'.':nx,64,548);
+  x.fillText((s.inv?s.inv+' investors':'No investors')+(s.cred?', '+money(s.cred)+' in credits':''),64,596);
+  x.fillStyle='#fff';x.font='600 56px '+F;x.textAlign='right';x.fillText('Doors',1136,612);x.textAlign='left';
+  for(var i=0;i<Math.min(s.n,16);i++){var dx=1136-(i%8)*36-24,dy=64+Math.floor(i/8)*60;x.fillStyle='#fff';x.fillRect(dx,dy,24,42);x.fillStyle='#000';x.fillRect(dx+17,dy+21,3,3)}x.fillStyle='#fff';
+  $('cardimg').src=c.toDataURL('image/png');
+  $('cardimg').alt=(mine?'Doors open to me: ':'Doors open: ')+s.n+'. Up to '+money(s.cash)+' with no equity.'}
+function show(i){Array.prototype.forEach.call(document.querySelectorAll('.step'),function(e){e.hidden=+e.dataset.step!==i})}
+document.addEventListener('pick',function(e){var k=e.detail.name;if(KEYS.indexOf(k)<0)return;A[k]=e.detail.value;render();
+  var nextI=KEYS.findIndex(function(q){return !A[q]});setTimeout(function(){show(nextI<0?4:nextI)},220);
+  try{localStorage.setItem('doors-a',JSON.stringify(A))}catch(err){}});
+Array.prototype.forEach.call(document.querySelectorAll('.chip'),function(c){c.addEventListener('click',function(){show(+c.dataset.go)})});
+$('restart').addEventListener('click',function(){KEYS.forEach(function(k){A[k]=null});
+  Array.prototype.forEach.call(document.querySelectorAll('.opts button'),function(b){b.setAttribute('aria-pressed','false')});show(0);render()});
+function post(){var s=stats(LIVE.filter(ok));var link=/github\.io/.test(location.host)?location.href.split('#')[0]:'[link]';
+  return s.n+' grants, fellowships and hackathons are open to me right now. Up to '+money(s.cash)+' with no equity.'+(s.next?' Next one closes '+short(due(s.next))+'.':'')+' Find yours: '+link}
+$('copy').addEventListener('click',function(){var t=post();var fin=function(){$('copied').hidden=false};
+  try{navigator.clipboard.writeText(t).then(fin,function(){fb(t);fin()})}catch(e){fb(t);fin()}});
+function fb(t){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()}
+try{var sv=JSON.parse(localStorage.getItem('doors-a')||'null');if(sv)KEYS.forEach(function(k){if(sv[k]){A[k]=sv[k];var b=$('q-'+k+'-'+sv[k]);if(b)b.setAttribute('aria-pressed','true')}})}catch(e){}
+var first=KEYS.findIndex(function(q){return !A[q]});show(first<0?4:first);
+render();
+if(document.fonts&&document.fonts.load){document.fonts.load('600 100px "Inter Tight"').then(render,function(){})}
+})();
+</script>
+</body>
+</html>
